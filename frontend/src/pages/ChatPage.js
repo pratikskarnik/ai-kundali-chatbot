@@ -153,10 +153,10 @@ const ChatPage = () => {
                     </div>
                   )}
                   {msg.role === 'assistant' ? (
-                    <ReactMarkdown
-                      remarkPlugins={[remarkGfm]}
-                      className="prose prose-invert prose-sm max-w-none"
-                      components={{
+                    <div className="prose prose-invert prose-sm max-w-none">
+                      <ReactMarkdown
+                        remarkPlugins={[remarkGfm]}
+                        components={{
                         h1: ({node, ...props}) => <h1 className="text-xl font-cinzel font-bold text-primary-main mb-2" {...props} />,
                         h2: ({node, ...props}) => <h2 className="text-lg font-cinzel font-bold text-primary-main mb-2 mt-3" {...props} />,
                         h3: ({node, ...props}) => <h3 className="text-base font-cinzel font-bold text-text-primary mb-1 mt-2" {...props} />,
