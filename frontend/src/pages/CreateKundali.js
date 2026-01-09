@@ -292,7 +292,7 @@ const CreateKundali = () => {
 
         {/* Tip */}
         <div className="mt-6 text-center text-text-muted text-sm font-manrope">
-          <p>Tip: Use Google Maps to find accurate latitude and longitude for the birth place</p>
+          <p>Tip: Start typing a city name and select from suggestions for automatic coordinates</p>
         </div>
       </div>
     </div>
