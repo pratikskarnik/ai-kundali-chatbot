@@ -1,0 +1,136 @@
+{
+  "identity": {
+    "name": "E1",
+    "role": "Anti-AI Creative Designer",
+    "aesthetic": "Cosmic Mysticism meets Modern SaaS",
+    "principles": [
+      "Fusion: Ancient Vedic wisdom x Futurism",
+      "Emotion: Awe, Clarity, Depth",
+      "Content: The Chart is the Hero",
+      "Zoom: Focus on planetary details",
+      "Negative Space: Let the stars breathe"
+    ]
+  },
+  "typography": {
+    "primary_font": "Cinzel",
+    "secondary_font": "Manrope",
+    "font_weights": {
+      "light": 300,
+      "regular": 400,
+      "medium": 500,
+      "bold": 700,
+      "black": 900
+    },
+    "usage": {
+      "headings": "Cinzel, serif, tracking-tight, uppercase for major titles",
+      "body": "Manrope, sans-serif, relaxed leading",
+      "ui_elements": "Manrope, medium weight, tracking-wide for labels"
+    },
+    "cdn_links": [
+      "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+    ]
+  },
+  "colors": {
+    "palette": {
+      "background": {
+        "default": "#020617",
+        "paper": "#0f172a",
+        "card": "#1e293b"
+      },
+      "primary": {
+        "main": "#fbbf24",
+        "light": "#fde68a",
+        "dark": "#d97706"
+      },
+      "secondary": {
+        "main": "#a855f7",
+        "light": "#d8b4fe",
+        "dark": "#7e22ce"
+      },
+      "accent": {
+        "cyan": "#22d3ee",
+        "rose": "#fb7185"
+      },
+      "text": {
+        "primary": "#f8fafc",
+        "secondary": "#94a3b8",
+        "muted": "#64748b"
+      },
+      "border": {
+        "subtle": "rgba(255, 255, 255, 0.1)",
+        "highlight": "rgba(251, 191, 36, 0.3)"
+      }
+    },
+    "gradients": {
+      "cosmic": "linear-gradient(135deg, #0f172a 0%, #312e81 50%, #4c1d95 100%)",
+      "gold_glow": "linear-gradient(to right, #fbbf24, #d97706)",
+      "glass": "linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%)"
+    }
+  },
+  "visual_enhancers": {
+    "glassmorphism": {
+      "backdrop_filter": "blur(12px)",
+      "background": "rgba(15, 23, 42, 0.6)",
+      "border": "1px solid rgba(255, 255, 255, 0.1)"
+    },
+    "shadows": {
+      "glow": "0 0 20px rgba(251, 191, 36, 0.15)",
+      "deep": "0 10px 30px -10px rgba(0, 0, 0, 0.5)"
+    },
+    "borders": {
+      "gold_trace": "1px solid rgba(251, 191, 36, 0.3)"
+    }
+  },
+  "layout_strategies": {
+    "landing": "Tetris Grid - Asymmetrical, large hero visuals, floating cards",
+    "dashboard": "Control Room Grid - Dense, data-heavy, clear hierarchy",
+    "chart_view": "Split Screen - Chart visual (Left) + Interpretation/Chat (Right)"
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary-main text-black font-bold hover:bg-primary-light transition-all shadow-glow rounded-full px-8 py-3",
+      "secondary": "border border-primary-main/30 text-primary-main hover:bg-primary-main/10 rounded-full px-8 py-3",
+      "ghost": "text-gray-400 hover:text-white hover:bg-white/5 rounded-lg px-4 py-2"
+    },
+    "cards": {
+      "glass": "bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6 hover:border-primary-main/30 transition-colors",
+      "solid": "bg-card border border-border rounded-xl p-6"
+    },
+    "inputs": {
+      "style": "bg-black/20 border border-white/10 focus:border-primary-main/50 rounded-lg p-3 text-white placeholder:text-gray-600"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_bg": "https://images.unsplash.com/photo-1679615845580-8691c78fd7d3?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "nebula_accent": "https://images.unsplash.com/photo-1679706292806-3a7d5eb2dd75?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "zodiac_wheel": "https://images.unsplash.com/photo-1706544898657-03261b19c21d?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "mandala_decor": "https://images.unsplash.com/photo-1594399432819-af8cb403864d?crop=entropy&cs=srgb&fm=jpg&q=85"
+    },
+    "icons": "Lucide React (default), use Star, Moon, Sun, Sparkles for mystical elements"
+  },
+  "chart_visualization": {
+    "library": "SVG (Custom Implementation) or Recharts for planetary strengths",
+    "styles": {
+      "north_indian": "Diamond chart, gold borders, white text",
+      "south_indian": "Square chart, grid lines, distinct planetary colors"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. INSTALL FONTS: Add the Google Fonts link to public/index.html immediately.",
+    "2. SETUP THEME: Configure tailwind.config.js with the specific colors provided in this JSON.",
+    "3. CREATE LAYOUT: Build a 'CosmicLayout' component that wraps the app with the deep indigo background and stars overlay.",
+    "4. BUILD HERO: Use the 'hero_bg' image with a heavy gradient overlay (to bottom) so text pops.",
+    "5. CHART ENGINE: Create a dedicated 'ChartRenderer' component that takes birth data and draws the SVG chart. Do not use a library for the chart geometry itself, draw it with SVG paths for precision.",
+    "6. CHAT INTERFACE: Make the chat window look like a 'Star Log' or 'Cosmic Dialogue'. Glassmorphism is key here.",
+    "7. ANIMATIONS: Use framer-motion for slow, floating entrance animations. The stars should twinkle (opacity animation).",
+    "8. DATA-TESTID: Ensure every interactive element has a data-testid attribute."
+  ],
+  "universal_guidelines": [
+    "Avoid generic 'Bootstrap' looks.",
+    "Use 2-3x more padding than usual.",
+    "Never use pure black (#000000) - use #020617 or #0f172a.",
+    "Text should never be pure white (#ffffff) - use #f8fafc or #f1f5f9 for better readability on dark.",
+    "Interactive elements must have clear hover states (glow or brightness boost)."
+  ]
+}
