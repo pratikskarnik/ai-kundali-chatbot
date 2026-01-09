@@ -87,12 +87,12 @@ const ViewKundali = () => {
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Chart Visualization */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Chart Visualization - 2 columns */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="glass-card rounded-2xl p-8"
+            className="lg:col-span-2 glass-card rounded-2xl p-8"
           >
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-2xl font-cinzel font-bold text-text-primary">Birth Chart</h2>
@@ -128,7 +128,7 @@ const ViewKundali = () => {
             />
           </motion.div>
 
-          {/* Details */}
+          {/* Details - 1 column */}
           <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
