@@ -177,6 +177,7 @@ const ChatPage = () => {
                     >
                       {msg.content}
                     </ReactMarkdown>
+                    </div>
                   ) : (
                     <p className="whitespace-pre-wrap">{msg.content}</p>
                   )}
