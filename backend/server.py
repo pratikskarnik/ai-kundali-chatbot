@@ -311,21 +311,29 @@ async def create_kundali(birth_details: BirthDetails, current_user: dict = Depen
         # Calculate kundali
         chart_data = calculate_kundali(birth_details)
         
+        # Create response object
+        kundali_id = str(uuid.uuid4())
+        created_at = datetime.now(timezone.utc).isoformat()
+        
         # Save to database
         kundali_doc = {
-            "id": str(uuid.uuid4()),
+            "id": kundali_id,
             "user_id": current_user["id"],
             "birth_details": birth_details.model_dump(),
             "chart_data": chart_data,
-            "created_at": datetime.now(timezone.utc).isoformat()
+            "created_at": created_at
         }
         
         await db.kundalis.insert_one(kundali_doc)
         
-        # Remove MongoDB _id field to avoid serialization issues
-        kundali_doc.pop('_id', None)
-        
-        return kundali_doc
+        # Return response without MongoDB _id
+        return {
+            "id": kundali_id,
+            "user_id": current_user["id"],
+            "birth_details": birth_details.model_dump(),
+            "chart_data": chart_data,
+            "created_at": created_at
+        }
     except Exception as e:
         logging.error(f"Error calculating kundali: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error calculating kundali: {str(e)}")
