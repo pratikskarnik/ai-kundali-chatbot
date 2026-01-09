@@ -129,13 +129,14 @@ def get_ayanamsa(jd: float) -> float:
 
 def get_ascendant(jd: float, lat: float, lon: float) -> float:
     """Calculate Ascendant (Lagna) using Sidereal zodiac"""
-    # Set to Whole Sign house system (W) for Vedic astrology
-    result = swe.houses(jd, lat, lon, b'W')
-    tropical_asc = result[0][0]  # Tropical Ascendant degree
+    # Set sidereal mode before calculation
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
     
-    # Convert to Sidereal using Lahiri Ayanamsa
-    ayanamsa = get_ayanamsa(jd)
-    sidereal_asc = (tropical_asc - ayanamsa) % 360
+    # Use houses_ex for more accurate sidereal calculation
+    # 'W' = Whole Sign houses (traditional Vedic)
+    # Flag 256 (FLG_SIDEREAL) ensures sidereal calculation
+    result = swe.houses_ex(jd, lat, lon, b'W', 256)
+    sidereal_asc = result[0][0]  # Already in sidereal
     
     return sidereal_asc
 
