@@ -142,13 +142,14 @@ def get_ascendant(jd: float, lat: float, lon: float) -> float:
 
 def get_planet_position(jd: float, planet_id: int) -> dict:
     """Get planet position in Sidereal zodiac"""
-    # Set sidereal mode
-    swe.set_sid_mode(swe.SIDM_LAHIRI)
+    # Calculate tropical position first
+    result = swe.calc_ut(jd, planet_id)
+    tropical_longitude = result[0][0]
     
-    # Calculate sidereal position directly
-    # Flag 256 (FLG_SIDEREAL) for sidereal calculation
-    result = swe.calc_ut(jd, planet_id, 256)
-    sidereal_longitude = result[0][0]
+    # Get Lahiri Ayanamsa and convert to sidereal
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
+    ayanamsa = swe.get_ayanamsa_ut(jd)
+    sidereal_longitude = (tropical_longitude - ayanamsa) % 360
     
     # Convert to sign and degree
     sign_num = int(sidereal_longitude / 30)
