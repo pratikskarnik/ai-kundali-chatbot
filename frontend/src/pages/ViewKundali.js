@@ -199,6 +199,17 @@ const ViewKundali = () => {
             </div>
           </motion.div>
         </div>
+
+        {/* Vimshottari Dasha Section - Full Width Below */}
+        {chart_data.vimshottari_dasha && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-8"
+          >
+            <DashaTimeline dashaData={chart_data.vimshottari_dasha} />
+          </motion.div>
+        )}
       </div>
     </div>
   );
