@@ -165,6 +165,60 @@ const CreateKundali = () => {
               </div>
             </div>
 
+            {/* Place Search */}
+            <div className="relative">
+              <label className="block text-text-secondary text-sm font-manrope mb-2 flex items-center gap-2">
+                <MapPin className="w-4 h-4" />
+                Birth Place
+              </label>
+              <div className="relative">
+                <input
+                  data-testid="place-search-input"
+                  type="text"
+                  value={placeSearch}
+                  onChange={handlePlaceSearchChange}
+                  className="w-full bg-black/20 border border-white/10 focus:border-primary-main/50 rounded-lg p-3 pl-10 text-white placeholder:text-gray-600 font-manrope"
+                  placeholder="Search for a city or location..."
+                />
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-muted" />
+                {searchingPlace && (
+                  <Sparkles className="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-primary-main animate-spin" />
+                )}
+              </div>
+
+              {/* Suggestions Dropdown */}
+              {placeSuggestions.length > 0 && (
+                <div className="absolute z-10 w-full mt-2 glass-card rounded-lg border border-primary-main/30 max-h-60 overflow-y-auto">
+                  {placeSuggestions.map((place, index) => (
+                    <button
+                      key={index}
+                      data-testid={`place-suggestion-${index}`}
+                      type="button"
+                      onClick={() => handlePlaceSelect(place)}
+                      className="w-full text-left p-3 hover:bg-white/10 transition-colors border-b border-white/5 last:border-0"
+                    >
+                      <div className="flex items-start gap-2">
+                        <MapPin className="w-4 h-4 text-primary-main mt-1 flex-shrink-0" />
+                        <div>
+                          <p className="text-text-primary font-manrope text-sm">{place.display_name}</p>
+                          <p className="text-text-muted text-xs font-manrope mt-1">
+                            Lat: {parseFloat(place.lat).toFixed(4)}, Lon: {parseFloat(place.lon).toFixed(4)}
+                          </p>
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              )}
+
+              {selectedPlace && (
+                <p className="text-accent-cyan text-xs mt-2 font-manrope flex items-center gap-1">
+                  <MapPin className="w-3 h-3" />
+                  Location confirmed: {selectedPlace.split(',').slice(0, 3).join(',')}
+                </p>
+              )}
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label className="block text-text-secondary text-sm font-manrope mb-2">Latitude</label>
@@ -175,8 +229,9 @@ const CreateKundali = () => {
                   value={formData.latitude}
                   onChange={(e) => setFormData({ ...formData, latitude: e.target.value })}
                   className="w-full bg-black/20 border border-white/10 focus:border-primary-main/50 rounded-lg p-3 text-white placeholder:text-gray-600 font-manrope"
-                  placeholder="e.g., 28.6139"
+                  placeholder="Auto-filled from place search"
                   required
+                  readOnly={selectedPlace !== ''}
                 />
               </div>
 
@@ -189,8 +244,9 @@ const CreateKundali = () => {
                   value={formData.longitude}
                   onChange={(e) => setFormData({ ...formData, longitude: e.target.value })}
                   className="w-full bg-black/20 border border-white/10 focus:border-primary-main/50 rounded-lg p-3 text-white placeholder:text-gray-600 font-manrope"
-                  placeholder="e.g., 77.2090"
+                  placeholder="Auto-filled from place search"
                   required
+                  readOnly={selectedPlace !== ''}
                 />
               </div>
             </div>
