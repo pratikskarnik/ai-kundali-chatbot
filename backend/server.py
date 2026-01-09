@@ -129,14 +129,14 @@ def get_ayanamsa(jd: float) -> float:
 
 def get_ascendant(jd: float, lat: float, lon: float) -> float:
     """Calculate Ascendant (Lagna) using Sidereal zodiac with accurate degree"""
-    # Set sidereal mode before calculation
-    swe.set_sid_mode(swe.SIDM_LAHIRI)
+    # Calculate tropical ascendant first
+    result = swe.houses(jd, lat, lon, b'P')  # Placidus
+    tropical_asc = result[0][0]
     
-    # Use Placidus houses for accurate ascendant degree
-    # 'P' = Placidus (most commonly used for accurate cusps)
-    # Flag 256 (FLG_SIDEREAL) ensures sidereal calculation
-    result = swe.houses_ex(jd, lat, lon, b'P', 256)
-    sidereal_asc = result[0][0]  # Ascendant in sidereal
+    # Get Lahiri Ayanamsa and convert to sidereal
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
+    ayanamsa = swe.get_ayanamsa_ut(jd)
+    sidereal_asc = (tropical_asc - ayanamsa) % 360
     
     return sidereal_asc
 
