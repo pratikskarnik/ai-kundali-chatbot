@@ -322,6 +322,9 @@ async def create_kundali(birth_details: BirthDetails, current_user: dict = Depen
         
         await db.kundalis.insert_one(kundali_doc)
         
+        # Remove MongoDB _id field to avoid serialization issues
+        kundali_doc.pop('_id', None)
+        
         return kundali_doc
     except Exception as e:
         logging.error(f"Error calculating kundali: {str(e)}")
