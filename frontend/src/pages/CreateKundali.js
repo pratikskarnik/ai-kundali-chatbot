@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Star, Sparkles } from 'lucide-react';
+import { ArrowLeft, Star, Sparkles, MapPin, Search } from 'lucide-react';
 import axios from 'axios';
 
 const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api`;
@@ -18,6 +18,10 @@ const CreateKundali = () => {
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [placeSearch, setPlaceSearch] = useState('');
+  const [placeSuggestions, setPlaceSuggestions] = useState([]);
+  const [searchingPlace, setSearchingPlace] = useState(false);
+  const [selectedPlace, setSelectedPlace] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
