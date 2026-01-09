@@ -7,45 +7,50 @@ const ChartVisualizer = ({ chartData, type }) => {
   // Get ascendant sign number (1-12)
   const ascendantSignNum = chartData.ascendant?.sign_num || 1;
   
-  // Create houses array based on ascendant
-  // In North Indian chart, ascendant is always placed in house 1 (top middle)
-  const houses = [];
+  // North Indian Chart: Houses are FIXED in position, signs rotate
+  // House 1 is always at top (12 o'clock position)
+  // Signs rotate based on ascendant
+  
+  // Fixed house positions in North Indian style (clockwise from top)
+  const houseLayout = [
+    { house: 1, x: 250, y: 50, label: '1st' },    // Top (12 o'clock)
+    { house: 2, x: 400, y: 100, label: '2nd' },   // Top-right
+    { house: 3, x: 450, y: 250, label: '3rd' },   // Right
+    { house: 4, x: 400, y: 400, label: '4th' },   // Bottom-right
+    { house: 5, x: 250, y: 450, label: '5th' },   // Bottom (6 o'clock)
+    { house: 6, x: 100, y: 400, label: '6th' },   // Bottom-left
+    { house: 7, x: 50, y: 250, label: '7th' },    // Left (9 o'clock)
+    { house: 8, x: 100, y: 100, label: '8th' },   // Top-left
+    { house: 9, x: 180, y: 150, label: '9th' },   // Inner top-left
+    { house: 10, x: 320, y: 150, label: '10th' }, // Inner top-right
+    { house: 11, x: 320, y: 350, label: '11th' }, // Inner bottom-right
+    { house: 12, x: 180, y: 350, label: '12th' }, // Inner bottom-left
+  ];
+  
+  // Map signs to houses based on ascendant
+  // House 1 contains the ascendant sign
+  const houseToSign = {};
+  const signToPlanets = {};
+  
   for (let i = 0; i < 12; i++) {
+    const houseNum = i + 1;
     const signIndex = (ascendantSignNum - 1 + i) % 12;
-    houses.push({
-      number: i + 1,
-      sign: signs[signIndex],
-      planets: []
-    });
+    houseToSign[houseNum] = signs[signIndex];
   }
   
-  // Distribute planets into houses
+  // Group planets by their sign
   if (chartData.planets) {
     Object.entries(chartData.planets).forEach(([planet, pos]) => {
       const planetSign = type === 'Navamsha' ? pos.sign : pos.sign;
-      const houseIndex = houses.findIndex(h => h.sign === planetSign);
-      if (houseIndex !== -1) {
-        houses[houseIndex].planets.push(planet);
+      if (!signToPlanets[planetSign]) {
+        signToPlanets[planetSign] = [];
       }
+      signToPlanets[planetSign].push({
+        name: planet,
+        degree: pos.degree || 0
+      });
     });
   }
-  
-  // North Indian Diamond Chart Layout
-  // House positions in diamond format
-  const housePositions = [
-    { x: 250, y: 50 },   // House 1 (top)
-    { x: 400, y: 100 },  // House 2
-    { x: 450, y: 250 },  // House 3
-    { x: 400, y: 400 },  // House 4
-    { x: 250, y: 450 },  // House 5 (bottom)
-    { x: 100, y: 400 },  // House 6
-    { x: 50, y: 250 },   // House 7 (left)
-    { x: 100, y: 100 },  // House 8
-    { x: 150, y: 150 },  // House 9 (inner top-left)
-    { x: 350, y: 150 },  // House 10 (inner top-right)
-    { x: 350, y: 350 },  // House 11 (inner bottom-right)
-    { x: 150, y: 350 },  // House 12 (inner bottom-left)
-  ];
 
   return (
     <div className="w-full aspect-square" data-testid="chart-visualizer">
@@ -57,100 +62,106 @@ const ChartVisualizer = ({ chartData, type }) => {
         <path
           d="M 250 20 L 480 250 L 250 480 L 20 250 Z"
           fill="none"
-          stroke="rgba(251, 191, 36, 0.3)"
+          stroke="rgba(251, 191, 36, 0.4)"
           strokeWidth="2"
         />
         
-        {/* Inner Cross */}
-        <line x1="250" y1="20" x2="250" y2="480" stroke="rgba(251, 191, 36, 0.3)" strokeWidth="1" />
-        <line x1="20" y1="250" x2="480" y2="250" stroke="rgba(251, 191, 36, 0.3)" strokeWidth="1" />
+        {/* Main Cross - Dividing into 4 quadrants */}
+        <line x1="250" y1="20" x2="250" y2="480" stroke="rgba(251, 191, 36, 0.4)" strokeWidth="2" />
+        <line x1="20" y1="250" x2="480" y2="250" stroke="rgba(251, 191, 36, 0.4)" strokeWidth="2" />
         
-        {/* Diagonal Lines */}
-        <line x1="20" y1="250" x2="250" y2="20" stroke="rgba(251, 191, 36, 0.3)" strokeWidth="1" />
-        <line x1="250" y1="20" x2="480" y2="250" stroke="rgba(251, 191, 36, 0.3)" strokeWidth="1" />
-        <line x1="480" y1="250" x2="250" y2="480" stroke="rgba(251, 191, 36, 0.3)" strokeWidth="1" />
-        <line x1="250" y1="480" x2="20" y2="250" stroke="rgba(251, 191, 36, 0.3)" strokeWidth="1" />
+        {/* Diagonal Lines - Creating 12 houses */}
+        <line x1="135" y1="135" x2="365" y2="365" stroke="rgba(251, 191, 36, 0.3)" strokeWidth="1.5" />
+        <line x1="365" y1="135" x2="135" y2="365" stroke="rgba(251, 191, 36, 0.3)" strokeWidth="1.5" />
         
-        {/* Inner Diamond */}
-        <path
-          d="M 250 125 L 375 250 L 250 375 L 125 250 Z"
-          fill="none"
-          stroke="rgba(251, 191, 36, 0.2)"
-          strokeWidth="1"
-        />
+        {/* Inner diamond lines */}
+        <line x1="250" y1="135" x2="365" y2="250" stroke="rgba(251, 191, 36, 0.2)" strokeWidth="1" />
+        <line x1="365" y1="250" x2="250" y2="365" stroke="rgba(251, 191, 36, 0.2)" strokeWidth="1" />
+        <line x1="250" y1="365" x2="135" y2="250" stroke="rgba(251, 191, 36, 0.2)" strokeWidth="1" />
+        <line x1="135" y1="250" x2="250" y2="135" stroke="rgba(251, 191, 36, 0.2)" strokeWidth="1" />
         
-        {/* Houses and Planets */}
-        {houses.map((house, index) => {
-          const pos = housePositions[index];
+        {/* Houses with Signs and Planets */}
+        {houseLayout.map((house) => {
+          const signInHouse = houseToSign[house.house];
+          const planetsInHouse = signToPlanets[signInHouse] || [];
+          
           return (
-            <g key={index} className="chart-house">
+            <g key={house.house} className="chart-house">
               {/* House Number */}
-              <circle
-                cx={pos.x}
-                cy={pos.y}
-                r="3"
-                fill="#fbbf24"
-              />
               <text
-                x={pos.x}
-                y={pos.y - 10}
+                x={house.x}
+                y={house.y - 25}
                 textAnchor="middle"
-                fill="#94a3b8"
-                fontSize="10"
+                fill="#64748b"
+                fontSize="9"
                 fontFamily="Manrope"
+                fontWeight="600"
               >
-                {house.number}
+                {house.label}
               </text>
               
               {/* Sign Name */}
               <text
-                x={pos.x}
-                y={pos.y + 20}
+                x={house.x}
+                y={house.y - 10}
                 textAnchor="middle"
                 fill="#fbbf24"
-                fontSize="11"
-                fontWeight="600"
+                fontSize="12"
+                fontWeight="700"
                 fontFamily="Cinzel"
               >
-                {house.sign.substring(0, 3)}
+                {signInHouse.substring(0, 3).toUpperCase()}
               </text>
               
+              {/* Ascendant marker */}
+              {house.house === 1 && (
+                <text
+                  x={house.x}
+                  y={house.y + 5}
+                  textAnchor="middle"
+                  fill="#22d3ee"
+                  fontSize="10"
+                  fontWeight="700"
+                  fontFamily="Cinzel"
+                >
+                  ASC
+                </text>
+              )}
+              
               {/* Planets in House */}
-              {house.planets.length > 0 && (
+              {planetsInHouse.length > 0 && (
                 <g>
-                  {house.planets.map((planet, pIndex) => (
-                    <text
-                      key={pIndex}
-                      x={pos.x}
-                      y={pos.y + 35 + (pIndex * 12)}
-                      textAnchor="middle"
-                      fill="#f8fafc"
-                      fontSize="10"
-                      fontFamily="Manrope"
-                      fontWeight="500"
-                      className="planet-marker"
-                    >
-                      {planet.substring(0, 2)}
-                    </text>
+                  {planetsInHouse.map((planet, pIndex) => (
+                    <g key={pIndex}>
+                      <text
+                        x={house.x}
+                        y={house.y + 15 + (pIndex * 14)}
+                        textAnchor="middle"
+                        fill="#f8fafc"
+                        fontSize="11"
+                        fontFamily="Manrope"
+                        fontWeight="600"
+                        className="planet-marker"
+                      >
+                        {planet.name.substring(0, 2)}
+                      </text>
+                      <text
+                        x={house.x}
+                        y={house.y + 24 + (pIndex * 14)}
+                        textAnchor="middle"
+                        fill="#94a3b8"
+                        fontSize="8"
+                        fontFamily="Manrope"
+                      >
+                        {planet.degree.toFixed(0)}°
+                      </text>
+                    </g>
                   ))}
                 </g>
               )}
             </g>
           );
         })}
-        
-        {/* Ascendant Marker */}
-        <text
-          x="250"
-          y="15"
-          textAnchor="middle"
-          fill="#22d3ee"
-          fontSize="12"
-          fontWeight="700"
-          fontFamily="Cinzel"
-        >
-          ASC
-        </text>
       </svg>
       
       {/* Legend */}
@@ -159,7 +170,7 @@ const ChartVisualizer = ({ chartData, type }) => {
           {type === 'Navamsha' ? 'Navamsha Chart (D9) - Vedic Sidereal' : 'Birth Chart (D1) - Vedic Sidereal'}
         </p>
         <p className="text-text-muted text-xs font-manrope mt-1">
-          ASC: {chartData.ascendant?.sign} | North Indian Style | Lahiri Ayanamsa
+          ASC: {chartData.ascendant?.sign} {chartData.ascendant?.degree?.toFixed(2)}° | North Indian Style | Lahiri Ayanamsa
         </p>
       </div>
     </div>
