@@ -156,10 +156,10 @@ const ChartVisualizer = ({ chartData, type }) => {
       {/* Legend */}
       <div className="mt-4 text-center">
         <p className="text-text-secondary text-xs font-manrope">
-          {type === 'Navamsha' ? 'Navamsha Chart (D9)' : 'Birth Chart (D1)'}
+          {type === 'Navamsha' ? 'Navamsha Chart (D9) - Vedic Sidereal' : 'Birth Chart (D1) - Vedic Sidereal'}
         </p>
         <p className="text-text-muted text-xs font-manrope mt-1">
-          ASC: {chartData.ascendant?.sign} | North Indian Style
+          ASC: {chartData.ascendant?.sign} | North Indian Style | Lahiri Ayanamsa
         </p>
       </div>
     </div>
