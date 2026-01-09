@@ -151,6 +151,18 @@ const ViewKundali = () => {
                     {birth_details.latitude.toFixed(4)}, {birth_details.longitude.toFixed(4)}
                   </span>
                 </div>
+                <div className="flex justify-between border-t border-white/10 pt-3 mt-3">
+                  <span className="text-text-secondary">Zodiac System:</span>
+                  <span className="text-accent-cyan font-semibold text-sm">
+                    {chart_data.zodiac_type || 'Vedic Sidereal'}
+                  </span>
+                </div>
+                {chart_data.ayanamsa && (
+                  <div className="flex justify-between">
+                    <span className="text-text-secondary">Ayanamsa:</span>
+                    <span className="text-text-muted text-sm">{chart_data.ayanamsa.toFixed(4)}°</span>
+                  </div>
+                )}
               </div>
             </div>
 
