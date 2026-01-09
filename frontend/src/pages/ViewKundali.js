@@ -4,6 +4,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Star, MessageCircle, Sparkles } from 'lucide-react';
 import axios from 'axios';
 import ChartVisualizer from '../components/ChartVisualizer';
+import DashaTimeline from '../components/DashaTimeline';
 
 const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
