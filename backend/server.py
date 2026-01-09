@@ -165,6 +165,93 @@ def get_planet_position(jd: float, planet_id: int) -> dict:
         "degree": degree_in_sign
     }
 
+def calculate_vimshottari_dasha(moon_longitude: float, birth_date: str) -> dict:
+    """Calculate Vimshottari Dasha periods based on Moon's nakshatra"""
+    
+    # 27 Nakshatras and their ruling planets
+    nakshatras = [
+        ('Ashwini', 'Ketu'), ('Bharani', 'Venus'), ('Krittika', 'Sun'),
+        ('Rohini', 'Moon'), ('Mrigashira', 'Mars'), ('Ardra', 'Rahu'),
+        ('Punarvasu', 'Jupiter'), ('Pushya', 'Saturn'), ('Ashlesha', 'Mercury'),
+        ('Magha', 'Ketu'), ('Purva Phalguni', 'Venus'), ('Uttara Phalguni', 'Sun'),
+        ('Hasta', 'Moon'), ('Chitra', 'Mars'), ('Swati', 'Rahu'),
+        ('Vishakha', 'Jupiter'), ('Anuradha', 'Saturn'), ('Jyeshtha', 'Mercury'),
+        ('Mula', 'Ketu'), ('Purva Ashadha', 'Venus'), ('Uttara Ashadha', 'Sun'),
+        ('Shravana', 'Moon'), ('Dhanishta', 'Mars'), ('Shatabhisha', 'Rahu'),
+        ('Purva Bhadrapada', 'Jupiter'), ('Uttara Bhadrapada', 'Saturn'), ('Revati', 'Mercury')
+    ]
+    
+    # Dasha periods in years
+    dasha_years = {
+        'Ketu': 7, 'Venus': 20, 'Sun': 6, 'Moon': 10,
+        'Mars': 7, 'Rahu': 18, 'Jupiter': 16, 'Saturn': 19, 'Mercury': 17
+    }
+    
+    # Dasha sequence (after current dasha)
+    dasha_sequence = ['Ketu', 'Venus', 'Sun', 'Moon', 'Mars', 'Rahu', 'Jupiter', 'Saturn', 'Mercury']
+    
+    # Calculate nakshatra (each nakshatra is 13°20')
+    nakshatra_index = int(moon_longitude / (360 / 27))
+    nakshatra_name, ruling_planet = nakshatras[nakshatra_index]
+    
+    # Calculate position within nakshatra
+    nakshatra_degree = moon_longitude % (360 / 27)
+    nakshatra_percent = nakshatra_degree / (360 / 27)
+    
+    # Calculate elapsed period of current dasha
+    total_dasha_years = dasha_years[ruling_planet]
+    elapsed_years = total_dasha_years * nakshatra_percent
+    remaining_years = total_dasha_years - elapsed_years
+    
+    # Parse birth date
+    from datetime import datetime, timedelta
+    birth_dt = datetime.strptime(birth_date, '%Y-%m-%d')
+    
+    # Calculate dasha periods
+    current_date = birth_dt
+    dasha_periods = []
+    
+    # Current dasha (partial)
+    start_date = birth_dt - timedelta(days=elapsed_years * 365.25)
+    end_date = birth_dt + timedelta(days=remaining_years * 365.25)
+    dasha_periods.append({
+        'planet': ruling_planet,
+        'start_date': start_date.strftime('%Y-%m-%d'),
+        'end_date': end_date.strftime('%Y-%m-%d'),
+        'years': total_dasha_years,
+        'status': 'current'
+    })
+    
+    # Future dashas
+    current_date = end_date
+    current_planet_index = dasha_sequence.index(ruling_planet)
+    
+    for i in range(1, 9):  # Next 8 dashas (complete cycle)
+        planet_index = (current_planet_index + i) % 9
+        planet = dasha_sequence[planet_index]
+        years = dasha_years[planet]
+        
+        start_date = current_date
+        end_date = current_date + timedelta(days=years * 365.25)
+        
+        dasha_periods.append({
+            'planet': planet,
+            'start_date': start_date.strftime('%Y-%m-%d'),
+            'end_date': end_date.strftime('%Y-%m-%d'),
+            'years': years,
+            'status': 'future'
+        })
+        
+        current_date = end_date
+    
+    return {
+        'birth_nakshatra': nakshatra_name,
+        'nakshatra_lord': ruling_planet,
+        'current_dasha': ruling_planet,
+        'dasha_balance_at_birth': remaining_years,
+        'periods': dasha_periods
+    }
+
 def calculate_kundali(birth_details: BirthDetails) -> dict:
     """Calculate complete Kundali"""
     # Parse date and time
