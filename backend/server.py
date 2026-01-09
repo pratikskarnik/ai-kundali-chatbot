@@ -479,16 +479,35 @@ async def chat(request: ChatRequest, current_user: dict = Depends(get_current_us
         if kundali:
             chart_data = kundali["chart_data"]
             birth = kundali["birth_details"]
-            kundali_context = f"""
             
+            # Build context with chart and dasha information
+            kundali_context = f"""
+
 User's Birth Chart:
 - Name: {birth['name']}
 - Birth Date: {birth['date']} at {birth['time']}
 - Ascendant: {chart_data['ascendant']['sign']} ({chart_data['ascendant']['degree']:.2f}°)
-- Planetary Positions:
-"""
+
+Planetary Positions:"""
             for planet, pos in chart_data['planets'].items():
-                kundali_context += f"  - {planet}: {pos['sign']} ({pos['degree']:.2f}°)\n"
+                kundali_context += f"\n  - {planet}: {pos['sign']} ({pos['degree']:.2f}°)"
+            
+            # Add Vimshottari Dasha information
+            if 'vimshottari_dasha' in chart_data:
+                dasha = chart_data['vimshottari_dasha']
+                kundali_context += f"\n\nVimshottari Dasha Information:"
+                kundali_context += f"\n  - Birth Nakshatra: {dasha['birth_nakshatra']}"
+                kundali_context += f"\n  - Nakshatra Lord: {dasha['nakshatra_lord']}"
+                kundali_context += f"\n  - Current Mahadasha at Birth: {dasha['current_dasha']} ({dasha['dasha_balance_at_birth']:.2f} years remaining)"
+                
+                # Add first 3 dasha periods for context
+                kundali_context += f"\n  - Dasha Sequence (first 3 periods):"
+                for i, period in enumerate(dasha['periods'][:3]):
+                    status = "Current" if period['status'] == 'current' else "Next"
+                    kundali_context += f"\n    {i+1}. {period['planet']} Mahadasha: {period['start_date']} to {period['end_date']} ({period['years']} years)"
+            
+            kundali_context += "\n\nIMPORTANT: When answering, consider the dasha periods and their timing for predictions and guidance."
+    
     
     # Call OpenAI via Emergent LLM
     try:
