@@ -4,6 +4,8 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Star, Send, Sparkles } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import axios from 'axios';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 const API_URL = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
