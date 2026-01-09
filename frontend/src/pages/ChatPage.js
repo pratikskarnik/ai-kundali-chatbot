@@ -152,7 +152,34 @@ const ChatPage = () => {
                       <span className="text-primary-main font-bold text-sm">Astrologer</span>
                     </div>
                   )}
-                  <p className="whitespace-pre-wrap">{msg.content}</p>
+                  {msg.role === 'assistant' ? (
+                    <ReactMarkdown
+                      remarkPlugins={[remarkGfm]}
+                      className="prose prose-invert prose-sm max-w-none"
+                      components={{
+                        h1: ({node, ...props}) => <h1 className="text-xl font-cinzel font-bold text-primary-main mb-2" {...props} />,
+                        h2: ({node, ...props}) => <h2 className="text-lg font-cinzel font-bold text-primary-main mb-2 mt-3" {...props} />,
+                        h3: ({node, ...props}) => <h3 className="text-base font-cinzel font-bold text-text-primary mb-1 mt-2" {...props} />,
+                        p: ({node, ...props}) => <p className="mb-2 leading-relaxed" {...props} />,
+                        ul: ({node, ...props}) => <ul className="list-disc list-inside mb-2 space-y-1" {...props} />,
+                        ol: ({node, ...props}) => <ol className="list-decimal list-inside mb-2 space-y-1" {...props} />,
+                        li: ({node, ...props}) => <li className="ml-2" {...props} />,
+                        strong: ({node, ...props}) => <strong className="text-primary-main font-bold" {...props} />,
+                        em: ({node, ...props}) => <em className="text-accent-cyan" {...props} />,
+                        code: ({node, inline, ...props}) => 
+                          inline ? (
+                            <code className="bg-black/30 text-primary-light px-1 py-0.5 rounded text-sm" {...props} />
+                          ) : (
+                            <code className="block bg-black/30 p-2 rounded text-sm my-2 overflow-x-auto" {...props} />
+                          ),
+                        blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-primary-main pl-3 italic text-text-secondary my-2" {...props} />,
+                      }}
+                    >
+                      {msg.content}
+                    </ReactMarkdown>
+                  ) : (
+                    <p className="whitespace-pre-wrap">{msg.content}</p>
+                  )}
                 </div>
               </motion.div>
             ))}
