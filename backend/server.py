@@ -346,6 +346,7 @@ def calculate_kundali(birth_details: BirthDetails) -> dict:
         "planets": planet_positions,
         "houses": [int(cusp / 30) + 1 for cusp in house_cusps],
         "navamsha": navamsha_positions,
+        "vimshottari_dasha": vimshottari_dasha,
         "julian_day": jd,
         "ayanamsa": get_ayanamsa(jd),
         "zodiac_type": "Sidereal (Lahiri Ayanamsa)"
