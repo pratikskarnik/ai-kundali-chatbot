@@ -23,6 +23,56 @@ const CreateKundali = () => {
   const [searchingPlace, setSearchingPlace] = useState(false);
   const [selectedPlace, setSelectedPlace] = useState('');
 
+  // Search for places using Nominatim (OpenStreetMap)
+  const searchPlaces = async (query) => {
+    if (query.length < 3) {
+      setPlaceSuggestions([]);
+      return;
+    }
+
+    setSearchingPlace(true);
+    try {
+      const response = await axios.get(
+        `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&limit=5`,
+        {
+          headers: {
+            'User-Agent': 'Kundalytics Vedic Astrology App',
+          },
+        }
+      );
+      setPlaceSuggestions(response.data);
+    } catch (err) {
+      console.error('Error searching places:', err);
+    } finally {
+      setSearchingPlace(false);
+    }
+  };
+
+  const handlePlaceSelect = (place) => {
+    setSelectedPlace(place.display_name);
+    setPlaceSearch(place.display_name);
+    setFormData({
+      ...formData,
+      latitude: place.lat,
+      longitude: place.lon,
+    });
+    setPlaceSuggestions([]);
+  };
+
+  const handlePlaceSearchChange = (e) => {
+    const query = e.target.value;
+    setPlaceSearch(query);
+    setSelectedPlace('');
+    
+    // Debounce the search
+    if (window.placeSearchTimeout) {
+      clearTimeout(window.placeSearchTimeout);
+    }
+    window.placeSearchTimeout = setTimeout(() => {
+      searchPlaces(query);
+    }, 500);
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
