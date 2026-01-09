@@ -121,25 +121,43 @@ def calculate_julian_day(year: int, month: int, day: int, hour: int, minute: int
     jd = swe.julday(year, month, day, ut_hour)
     return jd
 
+def get_ayanamsa(jd: float) -> float:
+    """Get Lahiri Ayanamsa for sidereal calculations"""
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
+    ayanamsa = swe.get_ayanamsa_ut(jd)
+    return ayanamsa
+
 def get_ascendant(jd: float, lat: float, lon: float) -> float:
-    """Calculate Ascendant (Lagna)"""
-    result = swe.houses(jd, lat, lon, b'P')  # Placidus system
-    return result[0][0]  # Ascendant degree
+    """Calculate Ascendant (Lagna) using Sidereal zodiac"""
+    # Set to Whole Sign house system (W) for Vedic astrology
+    result = swe.houses(jd, lat, lon, b'W')
+    tropical_asc = result[0][0]  # Tropical Ascendant degree
+    
+    # Convert to Sidereal using Lahiri Ayanamsa
+    ayanamsa = get_ayanamsa(jd)
+    sidereal_asc = (tropical_asc - ayanamsa) % 360
+    
+    return sidereal_asc
 
 def get_planet_position(jd: float, planet_id: int) -> dict:
-    """Get planet position"""
+    """Get planet position in Sidereal zodiac"""
+    # Calculate tropical position
     result = swe.calc_ut(jd, planet_id)
-    longitude = result[0][0]
+    tropical_longitude = result[0][0]
+    
+    # Convert to Sidereal using Lahiri Ayanamsa
+    ayanamsa = get_ayanamsa(jd)
+    sidereal_longitude = (tropical_longitude - ayanamsa) % 360
     
     # Convert to sign and degree
-    sign_num = int(longitude / 30)
-    degree_in_sign = longitude % 30
+    sign_num = int(sidereal_longitude / 30)
+    degree_in_sign = sidereal_longitude % 30
     
     signs = ['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 
              'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces']
     
     return {
-        "longitude": longitude,
+        "longitude": sidereal_longitude,
         "sign": signs[sign_num],
         "sign_num": sign_num + 1,
         "degree": degree_in_sign
