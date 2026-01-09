@@ -218,9 +218,10 @@ def calculate_kundali(birth_details: BirthDetails) -> dict:
         
         planet_positions[planet_name] = pos
     
-    # Calculate house cusps for North Indian chart
-    houses_result = swe.houses(jd, birth_details.latitude, birth_details.longitude, b'P')
-    house_cusps = [houses_result[0][i] for i in range(12)]
+    # Calculate house cusps for North Indian chart using Sidereal
+    houses_result = swe.houses(jd, birth_details.latitude, birth_details.longitude, b'W')
+    ayanamsa = get_ayanamsa(jd)
+    house_cusps = [(houses_result[0][i] - ayanamsa) % 360 for i in range(12)]
     
     # Navamsha calculation (D9)
     navamsha_positions = {}
