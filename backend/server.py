@@ -333,6 +333,10 @@ def calculate_kundali(birth_details: BirthDetails) -> dict:
             "sign_num": nav_sign + 1
         }
     
+    # Calculate Vimshottari Dasha
+    moon_position = planet_positions['Moon']['longitude']
+    vimshottari_dasha = calculate_vimshottari_dasha(moon_position, birth_details.date)
+    
     return {
         "ascendant": {
             "degree": asc_degree,
